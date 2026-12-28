@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OIO",
+    "BNB",
+    "OIO"
+  ],
+  "key": {
+    "O": { "item": "minecraft:obsidian" },
+    "I": { "item": "minecraft:iron_block" },
+    "B": { "item": "minecraft:bucket" },
+    "N": { "item": "minecraft:nether_star" }
+  },
+  "result": {
+    "item": "infinite_liquid_generator:infinite_liquid_generator",
+    "count": 1
+  }
+}

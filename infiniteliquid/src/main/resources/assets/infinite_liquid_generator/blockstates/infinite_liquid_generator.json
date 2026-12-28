@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "infinite_liquid_generator:block/infinite_liquid_generator" }
+  }
+}

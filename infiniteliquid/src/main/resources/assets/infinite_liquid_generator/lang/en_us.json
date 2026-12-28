@@ -1,0 +1,7 @@
+{
+  "block.infinite_liquid_generator.infinite_liquid_generator": "Infinite Liquid Generator",
+  "container.infinite_liquid_generator.infinite_liquid_generator": "Infinite Liquid Generator",
+  "gui.infinite_liquid_generator.source": "Source",
+  "gui.infinite_liquid_generator.empty": "Empty",
+  "gui.infinite_liquid_generator.output": "Output"
+}
