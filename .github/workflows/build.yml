@@ -5,6 +5,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Find the project
+        id: find
+        run: |
+          ls -R
+          f=$(find . -name build.gradle | head -n 1)
+          if [ -z "$f" ]; then
+            echo "::error::build.gradle not found. Upload the unzipped files, not the zip."
+            exit 1
+          fi
+          d=$(dirname "$f")
+          for need in settings.gradle src/main/resources/META-INF/mods.toml src/main/java; do
+            if [ ! -e "$d/$need" ]; then
+              echo "::error::Missing $d/$need"
+              exit 1
+            fi
+          done
+          echo "dir=$d" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -13,8 +30,9 @@ jobs:
         with:
           gradle-version: '8.8'
       - run: gradle build --stacktrace
+        working-directory: ${{ steps.find.outputs.dir }}
       - uses: actions/upload-artifact@v4
         with:
           name: mod-jar
-          path: build/libs/*.jar
+          path: ${{ steps.find.outputs.dir }}/build/libs/*.jar
           if-no-files-found: error
